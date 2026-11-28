@@ -1,0 +1,1937 @@
+{
+  "components": {
+    "schemas": {
+      "AuditEncounterRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "diagnoses": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Diagnoses",
+            "type": "array"
+          },
+          "discharge_status": {
+            "default": "01",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Discharge Status",
+            "type": "string"
+          },
+          "gender": {
+            "default": "F",
+            "enum": [
+              "F",
+              "M",
+              "f",
+              "m"
+            ],
+            "title": "Gender",
+            "type": "string"
+          },
+          "geo_code": {
+            "default": "National",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Geo Code",
+            "type": "string"
+          },
+          "hospital_payment_usd": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Payment Usd"
+          },
+          "is_alive": {
+            "default": true,
+            "title": "Is Alive",
+            "type": "boolean"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "patient_ref": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Ref"
+          },
+          "poa": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 64,
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "maxProperties": 64,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poa"
+          },
+          "procedures": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Procedures",
+            "type": "array"
+          },
+          "recorded_drg": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded Drg"
+          },
+          "service_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Date"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "title": "AuditEncounterRequest",
+        "type": "object"
+      },
+      "BenchmarkIngestRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/CmsBenchmarkInput"
+            },
+            "maxItems": 5000,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "title": "BenchmarkIngestRequest",
+        "type": "object"
+      },
+      "CmsBenchmarkInput": {
+        "additionalProperties": false,
+        "properties": {
+          "Avg_Mdcr_Pymt_Amt": {
+            "default": 0.0,
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Avg Mdcr Pymt Amt",
+            "type": "number"
+          },
+          "Avg_Submtd_Cvrd_Chrg": {
+            "default": 0.0,
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Avg Submtd Cvrd Chrg",
+            "type": "number"
+          },
+          "Avg_Tot_Pymt_Amt": {
+            "default": 0.0,
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Avg Tot Pymt Amt",
+            "type": "number"
+          },
+          "DRG_Cd": {
+            "maxLength": 8,
+            "minLength": 1,
+            "title": "Drg Cd",
+            "type": "string"
+          },
+          "DRG_Desc": {
+            "default": "",
+            "maxLength": 512,
+            "title": "Drg Desc",
+            "type": "string"
+          },
+          "Rndrng_Prvdr_Geo_Cd": {
+            "default": "National",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Rndrng Prvdr Geo Cd",
+            "type": "string"
+          },
+          "Rndrng_Prvdr_Geo_Desc": {
+            "default": "United States",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Rndrng Prvdr Geo Desc",
+            "type": "string"
+          },
+          "Rndrng_Prvdr_Geo_Lvl": {
+            "default": "National",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Rndrng Prvdr Geo Lvl",
+            "type": "string"
+          },
+          "Tot_Dschrgs": {
+            "default": 0,
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Tot Dschrgs",
+            "type": "integer"
+          },
+          "relative_weight": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relative Weight"
+          }
+        },
+        "required": [
+          "DRG_Cd"
+        ],
+        "title": "CmsBenchmarkInput",
+        "type": "object"
+      },
+      "CmsBenchmarkQuoteModel": {
+        "properties": {
+          "avg_covered_charge_usd": {
+            "title": "Avg Covered Charge Usd",
+            "type": "number"
+          },
+          "avg_medicare_payment_usd": {
+            "title": "Avg Medicare Payment Usd",
+            "type": "number"
+          },
+          "avg_total_payment_usd": {
+            "title": "Avg Total Payment Usd",
+            "type": "number"
+          },
+          "benchmark_source": {
+            "title": "Benchmark Source",
+            "type": "string"
+          },
+          "charge_variance_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Charge Variance Usd"
+          },
+          "expected_payment_usd": {
+            "title": "Expected Payment Usd",
+            "type": "number"
+          },
+          "geo_code": {
+            "title": "Geo Code",
+            "type": "string"
+          },
+          "payment_variance_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Variance Usd"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "weight",
+          "expected_payment_usd",
+          "avg_covered_charge_usd",
+          "avg_total_payment_usd",
+          "avg_medicare_payment_usd",
+          "geo_code",
+          "benchmark_source",
+          "charge_variance_usd",
+          "payment_variance_usd"
+        ],
+        "title": "CmsBenchmarkQuoteModel",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorEnvelope": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "GroupRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "diagnoses": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Diagnoses",
+            "type": "array"
+          },
+          "discharge_status": {
+            "default": "01",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Discharge Status",
+            "type": "string"
+          },
+          "gender": {
+            "default": "F",
+            "enum": [
+              "F",
+              "M",
+              "f",
+              "m"
+            ],
+            "title": "Gender",
+            "type": "string"
+          },
+          "geo_code": {
+            "default": "National",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Geo Code",
+            "type": "string"
+          },
+          "hospital_payment_usd": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Payment Usd"
+          },
+          "include_permutations": {
+            "default": false,
+            "title": "Include Permutations",
+            "type": "boolean"
+          },
+          "include_sensitivity": {
+            "default": true,
+            "title": "Include Sensitivity",
+            "type": "boolean"
+          },
+          "include_upstream_parity": {
+            "default": true,
+            "title": "Include Upstream Parity",
+            "type": "boolean"
+          },
+          "is_alive": {
+            "default": true,
+            "title": "Is Alive",
+            "type": "boolean"
+          },
+          "poa": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 64,
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "maxProperties": 64,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poa"
+          },
+          "procedures": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Procedures",
+            "type": "array"
+          },
+          "service_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Date"
+          },
+          "submitted_charge_usd": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted Charge Usd"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "title": "GroupRequest",
+        "type": "object"
+      },
+      "GroupResponse": {
+        "properties": {
+          "cms_benchmark": {
+            "$ref": "#/components/schemas/CmsBenchmarkQuoteModel"
+          },
+          "drg_code": {
+            "title": "Drg Code",
+            "type": "string"
+          },
+          "drg_title": {
+            "title": "Drg Title",
+            "type": "string"
+          },
+          "is_medical": {
+            "title": "Is Medical",
+            "type": "boolean"
+          },
+          "is_surgical": {
+            "title": "Is Surgical",
+            "type": "boolean"
+          },
+          "matching_drgs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Matching Drgs",
+            "type": "array"
+          },
+          "mdc_code": {
+            "title": "Mdc Code",
+            "type": "string"
+          },
+          "mdc_title": {
+            "title": "Mdc Title",
+            "type": "string"
+          },
+          "normalized_diagnoses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Normalized Diagnoses",
+            "type": "array"
+          },
+          "normalized_poa": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Normalized Poa",
+            "type": "array"
+          },
+          "normalized_procedures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Normalized Procedures",
+            "type": "array"
+          },
+          "pdx_truncated_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdx Truncated From"
+          },
+          "principal_permutations": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PermutationModel"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Principal Permutations"
+          },
+          "sensitivity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensitivitySummaryModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "severity_tier": {
+            "title": "Severity Tier",
+            "type": "string"
+          },
+          "unmapped_diagnoses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unmapped Diagnoses",
+            "type": "array"
+          },
+          "unmapped_procedures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unmapped Procedures",
+            "type": "array"
+          },
+          "upstream_parity": {
+            "$ref": "#/components/schemas/UpstreamParityModel"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "drg_code",
+          "drg_title",
+          "mdc_code",
+          "mdc_title",
+          "version",
+          "is_surgical",
+          "is_medical",
+          "severity_tier",
+          "normalized_diagnoses",
+          "normalized_procedures",
+          "normalized_poa",
+          "pdx_truncated_from",
+          "unmapped_diagnoses",
+          "unmapped_procedures",
+          "matching_drgs",
+          "cms_benchmark",
+          "upstream_parity",
+          "sensitivity",
+          "principal_permutations"
+        ],
+        "title": "GroupResponse",
+        "type": "object"
+      },
+      "IngestCasesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/InpatientCaseInput"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Cases",
+            "type": "array"
+          },
+          "run_audit": {
+            "default": true,
+            "title": "Run Audit",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cases"
+        ],
+        "title": "IngestCasesRequest",
+        "type": "object"
+      },
+      "InpatientCaseInput": {
+        "additionalProperties": false,
+        "properties": {
+          "diagnoses": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Diagnoses",
+            "type": "array"
+          },
+          "discharge_status": {
+            "default": "01",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Discharge Status",
+            "type": "string"
+          },
+          "encounter_key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Encounter Key",
+            "type": "string"
+          },
+          "gender": {
+            "default": "F",
+            "enum": [
+              "F",
+              "M",
+              "f",
+              "m"
+            ],
+            "title": "Gender",
+            "type": "string"
+          },
+          "geo_code": {
+            "default": "National",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Geo Code",
+            "type": "string"
+          },
+          "hospital_payment_usd": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Payment Usd"
+          },
+          "is_alive": {
+            "default": true,
+            "title": "Is Alive",
+            "type": "boolean"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "patient_ref": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Ref"
+          },
+          "poa": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 64,
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "maxProperties": 64,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poa"
+          },
+          "procedures": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Procedures",
+            "type": "array"
+          },
+          "recorded_drg": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded Drg"
+          },
+          "service_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Date"
+          },
+          "source_system": {
+            "default": "api",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Source System",
+            "type": "string"
+          },
+          "submitted_charge_usd": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted Charge Usd"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "required": [
+          "encounter_key"
+        ],
+        "title": "InpatientCaseInput",
+        "type": "object"
+      },
+      "PermutationModel": {
+        "properties": {
+          "drg": {
+            "title": "Drg",
+            "type": "string"
+          },
+          "drg_title": {
+            "title": "Drg Title",
+            "type": "string"
+          },
+          "matching_drgs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Matching Drgs",
+            "type": "array"
+          },
+          "mdc": {
+            "title": "Mdc",
+            "type": "string"
+          },
+          "principal_diagnosis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Principal Diagnosis"
+          },
+          "procedures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Procedures",
+            "type": "array"
+          },
+          "secondary_diagnoses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Secondary Diagnoses",
+            "type": "array"
+          }
+        },
+        "required": [
+          "principal_diagnosis",
+          "secondary_diagnoses",
+          "procedures",
+          "drg",
+          "drg_title",
+          "mdc",
+          "matching_drgs"
+        ],
+        "title": "PermutationModel",
+        "type": "object"
+      },
+      "PoaExclusionModel": {
+        "properties": {
+          "cc_level": {
+            "title": "Cc Level",
+            "type": "string"
+          },
+          "excluded_from_drg_elevation": {
+            "title": "Excluded From Drg Elevation",
+            "type": "boolean"
+          },
+          "hypothetical_poa_y_drg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hypothetical Poa Y Drg"
+          },
+          "icd_code": {
+            "title": "Icd Code",
+            "type": "string"
+          },
+          "poa_flag": {
+            "title": "Poa Flag",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "would_elevate_if_poa_y": {
+            "title": "Would Elevate If Poa Y",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "icd_code",
+          "cc_level",
+          "poa_flag",
+          "excluded_from_drg_elevation",
+          "would_elevate_if_poa_y",
+          "hypothetical_poa_y_drg",
+          "reason"
+        ],
+        "title": "PoaExclusionModel",
+        "type": "object"
+      },
+      "SensitivitySummaryModel": {
+        "properties": {
+          "baseline_tier": {
+            "title": "Baseline Tier",
+            "type": "string"
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/SeverityDriverModel"
+            },
+            "title": "Drivers",
+            "type": "array"
+          },
+          "has_severity_elevation": {
+            "title": "Has Severity Elevation",
+            "type": "boolean"
+          },
+          "max_delta_payment_usd": {
+            "title": "Max Delta Payment Usd",
+            "type": "number"
+          },
+          "poa_exclusions": {
+            "items": {
+              "$ref": "#/components/schemas/PoaExclusionModel"
+            },
+            "title": "Poa Exclusions",
+            "type": "array"
+          },
+          "upcoding_risk_level": {
+            "title": "Upcoding Risk Level",
+            "type": "string"
+          }
+        },
+        "required": [
+          "has_severity_elevation",
+          "baseline_tier",
+          "drivers",
+          "poa_exclusions",
+          "upcoding_risk_level",
+          "max_delta_payment_usd"
+        ],
+        "title": "SensitivitySummaryModel",
+        "type": "object"
+      },
+      "SeverityDriverModel": {
+        "properties": {
+          "baseline_drg": {
+            "title": "Baseline Drg",
+            "type": "string"
+          },
+          "cc_level": {
+            "title": "Cc Level",
+            "type": "string"
+          },
+          "counterfactual_drg": {
+            "title": "Counterfactual Drg",
+            "type": "string"
+          },
+          "delta_payment_usd": {
+            "title": "Delta Payment Usd",
+            "type": "number"
+          },
+          "delta_weight": {
+            "title": "Delta Weight",
+            "type": "number"
+          },
+          "icd_code": {
+            "title": "Icd Code",
+            "type": "string"
+          },
+          "poa_flag": {
+            "title": "Poa Flag",
+            "type": "string"
+          },
+          "poa_flip_drg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poa Flip Drg"
+          }
+        },
+        "required": [
+          "icd_code",
+          "cc_level",
+          "poa_flag",
+          "counterfactual_drg",
+          "baseline_drg",
+          "delta_weight",
+          "delta_payment_usd",
+          "poa_flip_drg"
+        ],
+        "title": "SeverityDriverModel",
+        "type": "object"
+      },
+      "UpstreamParityModel": {
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "boolean"
+          },
+          "exact_match": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Match"
+          },
+          "fast_latency_ms": {
+            "title": "Fast Latency Ms",
+            "type": "number"
+          },
+          "speedup_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speedup Ratio"
+          },
+          "upstream_drg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upstream Drg"
+          },
+          "upstream_latency_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upstream Latency Ms"
+          }
+        },
+        "required": [
+          "checked",
+          "upstream_drg",
+          "exact_match",
+          "fast_latency_ms",
+          "upstream_latency_ms",
+          "speedup_ratio"
+        ],
+        "title": "UpstreamParityModel",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Cached bit-exact MS-DRG grouping engine paired with SQLite WAL CMS reimbursement benchmarks and counterfactual CC/MCC compliance auditing.",
+    "title": "DRG Reimbursement & Upcoding Compliance API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/audit/upcoding": {
+      "get": {
+        "operationId": "get_upcoding_alerts_api_v1_audit_upcoding_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "severity",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "in": "query",
+            "name": "alert_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Alert Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Upcoding Alerts Api V1 Audit Upcoding Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get Upcoding Alerts"
+      },
+      "post": {
+        "operationId": "run_encounter_audit_api_v1_audit_upcoding_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditEncounterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Run Encounter Audit Api V1 Audit Upcoding Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Run Encounter Audit"
+      }
+    },
+    "/api/v1/benchmarks": {
+      "get": {
+        "operationId": "list_benchmarks_api_v1_benchmarks_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "drg_code",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Drg Code"
+            }
+          },
+          {
+            "in": "query",
+            "name": "geo_level",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Geo Level"
+            }
+          },
+          {
+            "in": "query",
+            "name": "geo_code",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Geo Code"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Benchmarks Api V1 Benchmarks Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "List Benchmarks"
+      },
+      "post": {
+        "operationId": "ingest_benchmarks_api_v1_benchmarks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BenchmarkIngestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Ingest Benchmarks Api V1 Benchmarks Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Ingest Benchmarks"
+      }
+    },
+    "/api/v1/cases/analytics": {
+      "get": {
+        "operationId": "get_cases_analytics_api_v1_cases_analytics_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_system",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source System"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Cases Analytics Api V1 Cases Analytics Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get Cases Analytics"
+      }
+    },
+    "/api/v1/cases/ingest": {
+      "post": {
+        "operationId": "ingest_cases_api_v1_cases_ingest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestCasesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Ingest Cases Api V1 Cases Ingest Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Ingest Cases"
+      }
+    },
+    "/api/v1/group": {
+      "post": {
+        "operationId": "group_encounter_api_v1_group_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Group Encounter"
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "operationId": "get_meta_api_v1_meta_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Meta Api V1 Meta Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get Meta"
+      }
+    },
+    "/api/v1/presets": {
+      "get": {
+        "operationId": "get_presets_api_v1_presets_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Presets Api V1 Presets Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get Presets"
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Health"
+      }
+    }
+  }
+}

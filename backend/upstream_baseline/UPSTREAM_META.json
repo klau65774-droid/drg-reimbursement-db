@@ -1,0 +1,11 @@
+{
+  "name": "drgpy",
+  "repository": "https://github.com/yubin-park/drgpy",
+  "commit_sha": "e70d7a0388ec55b6de40cdebe46f9d9d15361d70",
+  "commit_prefix": "e70d7a0388ec",
+  "commit_date": "2026-08-26T09:44:32-04:00",
+  "version": "0.2.1",
+  "license": "Apache-2.0",
+  "copyright": "Copyright 2019 Yubin Park",
+  "notice": "Unmodified upstream baseline vendored at backend/upstream_baseline/. All upstream source, runtime_data, data, and tests files remain byte-for-byte identical to commit e70d7a0388ec55b6de40cdebe46f9d9d15361d70 with LF line endings."
+}

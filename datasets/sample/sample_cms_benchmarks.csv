@@ -1,0 +1,13 @@
+Rndrng_Prvdr_Geo_Lvl,Rndrng_Prvdr_Geo_Cd,Rndrng_Prvdr_Geo_Desc,DRG_Cd,DRG_Desc,Tot_Dschrgs,Avg_Submtd_Cvrd_Chrg,Avg_Tot_Pymt_Amt,Avg_Mdcr_Pymt_Amt
+National,National,United States,163,Major Chest Procedures with MCC,11420,134800.50,31863.80,28900.10
+National,National,United States,175,Pulmonary Embolism with MCC or Acute Cor Pulmonale,21300,41200.00,9406.80,8210.00
+National,National,United States,208,Respiratory System Diagnosis with Ventilator Support <=96 Hours,14850,76200.00,17289.90,15400.00
+National,National,United States,233,Coronary Bypass with Cardiac Catheterization or Open Ablation with MCC,18240,214500.00,47828.90,43100.00
+National,National,United States,280,Acute Myocardial Infarction Discharged Alive with MCC,24110,51400.00,10864.20,9540.00
+National,National,United States,469,Major Hip and Knee Joint Replacement with MCC,9430,89500.00,19476.00,17120.00
+National,National,United States,470,Major Hip and Knee Joint Replacement without MCC,112400,61200.00,12652.80,10950.00
+National,National,United States,660,Kidney and Ureter Procedures for Non-Neoplasm with CC,8650,58400.00,12840.00,11050.00
+National,National,United States,958,Other O.R. Procedures for Multiple Significant Trauma with CC,3120,126400.00,27292.90,23800.00
+State,CA,California,469,Major Hip and Knee Joint Replacement with MCC,1120,124500.00,24800.00,21900.00
+State,CA,California,470,Major Hip and Knee Joint Replacement without MCC,12400,82400.00,15900.00,13950.00
+State,TX,Texas,470,Major Hip and Knee Joint Replacement without MCC,10120,69500.00,11950.00,10300.00

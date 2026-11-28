@@ -1,0 +1,53 @@
+# Private user inputs (resume, JD, local notes) - NEVER COMMIT
+.private_inputs/
+*.resume.*
+*简历*
+docs/CODEX_*_PROMPT.md
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Local UI reference & scratch / agent artifacts
+ui_reference.png
+.superpowers/
+docs/superpowers/
+
+# Large raw datasets & model weights
+datasets/raw/
+*.parquet
+*.h5
+*.ckpt
+*.safetensors
+*.gguf
+
+# Python / Node / Test / Cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.benchmarks/
+.cache/
+node_modules/
+dist/
+frontend/dist/
+build/
+.DS_Store
+Thumbs.db
+*.log
+# Runtime SQLite WAL / benchmark & TS incremental build scratch
+/data/
+/backend/data/
+*.sqlite*
+*.db*
+tsconfig.tsbuildinfo

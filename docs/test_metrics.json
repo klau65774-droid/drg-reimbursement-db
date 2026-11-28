@@ -1,0 +1,60 @@
+{
+  "project": "drg-reimbursement-db",
+  "generated_at_utc": "2026-11-28T07:40:22Z",
+  "upstream_baseline_sha": "e70d7a0388ec55b6de40cdebe46f9d9d15361d70",
+  "dataset_mode": "external_sealed_benchmarks",
+  "tier1_parity_and_speed": {
+    "encounter_count": 123,
+    "version": "v43.1",
+    "upstream_parity_matches": 123,
+    "upstream_parity_pct": 100.0,
+    "upstream_cold_init_ms": 231.285,
+    "fast_reuse_init_ms": 0.201,
+    "init_speedup_x": 1150.67,
+    "upstream_cold_batch_ms": 7.607,
+    "fast_uncached_batch_ms": 7.802,
+    "uncached_batch_speedup_x": 0.98,
+    "upstream_p50_ms": 0.0534,
+    "upstream_p95_ms": 0.1171,
+    "fast_uncached_p50_ms": 0.0569,
+    "fast_uncached_p95_ms": 0.1282,
+    "cached_replay_rounds": 5,
+    "upstream_replay_ms": 26.042,
+    "fast_cached_replay_ms": 8.877,
+    "cached_replay_speedup_x": 2.93,
+    "cache_stats": {
+      "hits": 492,
+      "misses": 123,
+      "size": 123,
+      "maxsize": 4096
+    },
+    "hospital_hcfa_comparable": 99,
+    "hospital_hcfa_exact_match": 80,
+    "hospital_hcfa_same_mdc": 86
+  },
+  "tier2_cms_and_cmi": {
+    "cms_rows_ingested": 26571,
+    "cms_ingest_elapsed_ms": 294.165,
+    "cms_total_benchmarks_in_db": 26572,
+    "cms_national_avg_payment_usd": 18728.28,
+    "cases_ingested": 123,
+    "case_ingest_elapsed_ms": 445.855,
+    "cmi": 3.3043,
+    "surgical_share_pct": 29.27,
+    "overrun_case_count": 18,
+    "overrun_rate_pct": 14.63,
+    "total_payment_variance_usd": 69046.09,
+    "top_mdc_count": 10
+  },
+  "tier3_audit_and_security": {
+    "cohort_severity_driver_cases": 25,
+    "poa_hac_guard_passed": true,
+    "python_o_validation_safe": true,
+    "phi_redaction_recall_pct": 100.0,
+    "phi_benign_decoy_fpr_pct": 0.0,
+    "sqlite_wal_concurrent_idempotent": true,
+    "api_dos_and_strict_bounds_ok": true
+  },
+  "overall_pass": true,
+  "all_gates_passed": true
+}
